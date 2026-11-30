@@ -20,7 +20,7 @@ jobs:
     - name: Set up Go
       uses: actions/setup-go@v5
       with:
-        go-version: '1.21'
+        go-version-file: go.mod
         cache: false  # Disable all caching
 
     - name: Run tests
@@ -35,12 +35,20 @@ jobs:
       run: make build
 
   lint-fix:
+    # Auto-fix commits can only be pushed to real branches, not PR merge refs
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     # Add permissions to this job specifically
     permissions:
       contents: write
     steps:
     - uses: actions/checkout@v4
+
+    - name: Set up Go
+      uses: actions/setup-go@v5
+      with:
+        go-version-file: go.mod
+        cache: false
 
     - name: Install golangci-lint
       uses: golangci/golangci-lint-action@v4
