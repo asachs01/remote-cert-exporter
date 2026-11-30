@@ -35,6 +35,8 @@ jobs:
       run: make build
 
   lint-fix:
+    # Auto-fix commits can only be pushed to real branches, not PR merge refs
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     # Add permissions to this job specifically
     permissions:
